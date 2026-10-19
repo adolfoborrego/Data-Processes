@@ -1,6 +1,6 @@
 # Hospital Emergency Demand Forecasting
 
-**Data Processes | Master's Degree in Data Science — Universidad Politécnica de Madrid (UPM)**
+**Data Processes — Universidad Politécnica de Madrid (UPM)**
 
 ## Project Overview
 
@@ -41,7 +41,6 @@ Hospital_Emergency_Forecasting/
 │   ├── 05_environmental_integration.ipynb
 │   └── 06_environmental_analysis.ipynb
 │
-├── presentation/                    # Project presentation materials
 ├── .gitignore
 ├── requirements.txt
 └── README.md
