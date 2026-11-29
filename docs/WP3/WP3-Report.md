@@ -6,7 +6,7 @@
 
 This report extends the [WP1 business case](../WP1/WP1-Report.pdf) and the [WP2 data engineering design](../WP2/WP2-Report.pdf). It follows CRISP-DM: business understanding (Section 2), data understanding and preparation (Sections 3–4), modeling (Sections 5–6), evaluation (Sections 7–9), and deployment planning (Sections 10–12). Findings labelled **observed** come from the saved retrospective analysis. **Hypothetical** denotes illustrative decision weights and possible operational consequences; **proposed** denotes future actions or WP2 architecture assumptions. No prospective deployment has been evaluated.
 
-The implementation is documented in [notebooks 07–11](../../notebooks/02_modeling_evaluation/) and their saved artifacts in [`data/processed/modeling/`](../../data/processed/modeling/). [Notebook 04](../../notebooks/01_data_understanding_preparation/04_baseline_analysis.ipynb) defines the WP1 baseline rules. The repository did not contain the separate official eight-point WP3 brief; Section 12 maps eight delivered requirement areas to evidence and should be reconciled with that brief if supplied.
+The implementation is documented in [notebooks 07–11](../../notebooks/02_modeling_evaluation/) and their saved artifacts in [`data/processed/modeling/`](../../data/processed/modeling/). [Notebook 04](../../notebooks/01_data_understanding_preparation/04_baseline_analysis.ipynb) defines the WP1 baseline rules. Section 12.3 maps each of the eight WP3 tasks (features and target, technique, candidate models, evaluation, business translation, explainability, scalability and recommendation) to the section that answers it.
 
 ## 1. Executive Summary
 
@@ -28,7 +28,7 @@ At the **hypothetical** primary weight of four missed-day units per false-alert 
 
 ### 2.3. Operational interpretation
 
-**Decision interpretation.** A true positive (TP) is an anticipated high-demand day and could create an opportunity to prepare. A false negative (FN) is a missed high-demand day and could remove that opportunity. A false positive (FP) is an unnecessary alert that could consume review or preparation capacity. A true negative (TN) is a normal-demand day without an alert. The counts are observed; those possible consequences are **hypothetical** until responses are measured in a pilot. [WP1's 2025 baseline comparison](../../figures/01_data_understanding_preparation/baseline_comparison_2025.png) illustrates why recall must be considered alongside alert burden.
+**Decision interpretation.** A true positive (TP) is an anticipated high-demand day and could create an opportunity to prepare. A false negative (FN) is a missed high-demand day and could remove that opportunity. A false positive (FP) is an unnecessary alert that could consume review or preparation capacity. A true negative (TN) is a normal-demand day without an alert. The counts are observed; those possible consequences are **hypothetical** until responses are measured in a pilot. In operational terms, a **false positive** would typically cost the manager's review time plus any preparation triggered by the alert, such as calling in an extra on-call nurse or physician, extending a shift, or holding beds and cubicles that turn out not to be needed. A **false negative** would mean the emergency department meets a high-demand day with its routine staffing: longer waits, more pressure on the existing team, and last-minute reinforcements that are harder and more expensive to arrange. Because the second situation is more disruptive and can affect patients, Section 6 weights a missed day more heavily than a false alert; the exact ratio has not been validated with Sacyl (Section 9). [WP1's 2025 baseline comparison](../../figures/01_data_understanding_preparation/baseline_comparison_2025.png) illustrates why recall must be considered alongside alert burden.
 
 ## 3. Data Understanding and Feature Engineering
 
@@ -48,7 +48,7 @@ The rising share above a **fixed** historical P90 is an observed distribution ch
 
 ### 3.2. Feature availability and missing data
 
-**Missingness and environmental caveat.** Notebook 07 keeps all observations. It records missing flags and fills numeric values using medians computed exclusively on 2022–2023 training rows. Notebook 08 restores flagged missing values before each fit so its pipeline imputers learn only from their fitting rows. Across the complete retrospective panel, `no2_lag2` has **1,725** missing hospital-days and `pm10_lag2` has **2,008**; on the 2025 test split, the respective missing shares are **15.0%** and **15.9%**. Available pollutant measurements are dated *t−2*, but **publication latency is unknown**, station-to-hospital mapping is provisional, and the upstream station choice used multi-year availability. Thus environmental features are not certified for live alerts, and their absence from the preferred model should not be interpreted as proof that environmental conditions have no clinical or forecasting relevance.
+**Missingness and environmental caveat.** Notebook 07 keeps all observations. It records missing flags and fills numeric values using medians computed exclusively on 2022–2023 training rows. Notebook 08 restores flagged missing values before each fit so its pipeline imputers learn only from their fitting rows. Across the complete retrospective panel, `no2_lag2` has **1,725** missing hospital-days and `pm10_lag2` has **2,008**; on the 2025 test split, the respective missing shares are **15.0%** and **15.9%**. Available pollutant measurements are dated *t−2*, but **validated air-quality data can be published up to 10 days late** (WP2 feedback), so a *t−2* value would often be unavailable when the next-day alert is issued; station-to-hospital mapping is also provisional, and the upstream station choice used multi-year availability. Thus environmental features are not certified for live alerts, and their absence from the preferred model should not be interpreted as proof that environmental conditions have no clinical or forecasting relevance.
 
 ### 3.3. Feature export contract
 
@@ -72,7 +72,11 @@ The rising share above a **fixed** historical P90 is an observed distribution ch
 
 ### 5.1. Candidate pipelines
 
+**Why supervised classification.** The use case has a known historical outcome for every hospital-day (whether attendance exceeded the hospital's P90) and a binary decision (alert or no alert), so the problem is framed as **supervised binary classification**. An unsupervised approach (for example, clustering or anomaly detection on daily attendance) could describe unusual days after they happen, but it would not learn the link between information available at *t−1* and the next day's outcome, and its output could not be evaluated directly against WP1's recall-based KPI and baselines. Regression of the daily visit count was not chosen because the manager's decision is an alert, and the WP1 baselines and success measure are defined on the same binary label.
+
 **Implementation and rationale.** Notebook 08 trains three binary classifiers on each feature configuration, yielding **six candidate pipelines**. Logistic Regression provides a regularized linear reference; Random Forest captures nonlinear interactions with bounded depth and leaf size; Gradient Boosting offers a second tree ensemble with a small parameter grid. Each has the same hospital-day target and temporal partitions. `day_of_week` and `month` are one-hot encoded; numeric features use a median imputer, and only Logistic Regression also scales numeric columns. Logistic Regression uses balanced class weights, Random Forest uses `balanced_subsample`, and Gradient Boosting receives balanced sample weights. Fixed random seed **42** supports repeatability.
+
+**Class weights and the FN:FP cost ratio.** The two mechanisms have different roles. Balanced class weights correct for the **class imbalance** during fitting: with a 9.79% training prevalence, each high-demand day weighs roughly nine times as much as a normal day in the loss. The **FN:FP cost ratio** is applied afterwards, when the alert threshold is chosen by minimizing `4 × FN + FP` on the selection window (Section 6.1). Moving the threshold and reweighting the loss are two ways of introducing the same asymmetric cost; applying the 4:1 ratio in both places would count it twice unless the threshold were re-tuned. A cost-weighted loss (`class_weight = {0: 1, 1: r}`) is therefore left as a candidate for the next development cycle (Section 12.2), not a retrospective change to the frozen model. A side effect of reweighting is that model scores are **not calibrated probabilities**: a score of 0.55 should be read as a risk score above the alert threshold, not as a 55% chance of high demand.
 
 ### 5.2. Search scope and preprocessing
 
@@ -138,9 +142,24 @@ The 4:1 rule was frozen in [`selected_model.json`](../../data/processed/modeling
 
 **Test metrics:** accuracy **75.99%**, precision **49.20%**, recall **40.71%**, specificity **86.95%**, F1 **44.55%**, ROC-AUC **0.724**, PR-AUC **0.474**, false alarm rate **13.05%** (`509/3,899`), and alert rate **19.61%** (`1,002/5,110`). Positive prevalence is **23.70%**, so PR-AUC should be read in that context.
 
-![Frozen-model confusion matrix on 2025 hospital-days](../../figures/02_modeling_evaluation/model_evaluation/test_2025_confusion_matrix.png)
+![Frozen-model confusion matrix on 2025 hospital-days](../../figures/02_modeling_evaluation/model_evaluation/test_2025_confusion_matrix.png){width=65%}
 
 **Figure 2.** Independent 2025 confusion matrix for the frozen Random Forest at threshold 0.55; the 718 false negatives are missed high-demand hospital-days.
+
+**Normalized reading.** Because high-demand days are only 23.70% of the test year, raw counts are dominated by normal days. Normalizing each row by the actual outcome gives the rates a manager can act on:
+
+**Table 3b. Row-normalized 2025 confusion matrix (share of each actual outcome).**
+
+| Actual / Alert | No alert | Alert |
+|---|---:|---:|
+| Normal demand (3,899 days) | **86.95%** (TN, specificity) | **13.05%** (FP, false alarm rate) |
+| High demand (1,211 days) | **59.29%** (FN, miss rate) | **40.71%** (TP, recall) |
+
+In plain terms: **out of every 10 high-demand days, the model warns about 4 and misses 6; out of every 100 normal days, it raises about 13 unnecessary alerts.** Reading the same counts by column, **about half of the alerts (49.20%) correspond to a real high-demand day**, and 82.52% of the days without an alert (`3,390/4,108`) are indeed normal.
+
+![](../../figures/02_modeling_evaluation/model_evaluation/test_2025_confusion_matrix_normalized.png){width=65%}\
+
+**Figure 2b.** Row-normalized 2025 confusion matrix with counts in brackets. Each row sums to 100% of the actual outcome, so the high-demand row shows recall and miss rate directly.
 
 The [2025 ROC and precision-recall curves](../../figures/02_modeling_evaluation/model_evaluation/test_2025_roc_pr_curves.png) are also available as a 300 DPI export.
 
@@ -266,9 +285,11 @@ The [`cost_sensitivity.csv`](../../data/processed/modeling/business/cost_sensiti
 
 **Scale assessment.** WP2 gives **design assumptions**, not deployed measurements: under **5,000 source records/day**, under **10 GB** estimated storage, a daily pipeline target below **five minutes**, and proposed application and database VMs each with **4 vCPU, 16 GB RAM and 100 GB SSD**. It proposes **24-hour RPO and 4-hour RTO** without a high-availability cluster. At the current 14-hospital scope, one daily score per hospital is a small proposed inference workload. The likely scaling work lies in ingestion, hospital/station matching, source quality, backfills, feature recomputation, audit and monitoring. WP2 separately reports a local benchmark of approximately **eight seconds to parse 4.3 million historical records**; that test does not measure end-to-end service or model-inference latency. No representative deployed latency or memory benchmark has been performed. Additional hospitals or histories should trigger load and recovery tests before infrastructure claims are made.
 
+**Training, scoring and users.** The model is trained on aggregated hospital-days, not on individual visits: four years of data for 14 hospitals are about 20,000 rows and 37 features. Training cost grows roughly linearly with the number of hospital-days and trees, so adding hospitals or years increases it proportionally but keeps it within a single-machine batch job; it also runs only in governed retraining cycles (for example, yearly), not daily. Scoring is one row per hospital per day, so 14 or even several hundred hospitals remain a trivial inference load. The number of users does not affect the model at all: predictions are computed once per batch and stored in the alert table, and managers read them from the dashboard/API. Growth in users therefore scales the dashboard and database read capacity, which WP2's PostgreSQL design can serve with standard read replicas or caching if needed.
+
 ### 10.3. Forecast-cutoff reconciliation
 
-**Critical timing reconciliation.** WP3 assumes the alert at **00:00 on t−1** can use complete visit counts through **t−2**. WP2's source table proposes a **D−1 batch at 00:30**. If the visit data for *t−2* arrive only with that 00:30 batch on *t−1*, they would arrive **after** the assumed alert time. The documents do not establish the actual delivery semantics, so the 24-hour operational horizon is **not yet certified**. Before a pilot, Sacyl must timestamp extraction, aggregation, feature availability, scoring, and alert delivery; either establish earlier availability or revise and revalidate the issuance schedule without silently shortening the promised horizon. Environmental publication can be delayed, and its station mapping remains provisional; this frozen history-only model does not need pollution measurements for inference.
+**Critical timing reconciliation.** WP3 assumes the alert at **00:00 on t−1** can use complete visit counts through **t−2**. WP2's source table proposes a **D−1 batch at 00:30**. If the visit data for *t−2* arrive only with that 00:30 batch on *t−1*, they would arrive **after** the assumed alert time. The documents do not establish the actual delivery semantics, so the 24-hour operational horizon is **not yet certified**. Before a pilot, Sacyl must timestamp extraction, aggregation, feature availability, scoring, and alert delivery; either establish earlier availability or revise and revalidate the issuance schedule without silently shortening the promised horizon. Validated environmental data can be published up to 10 days late, and its station mapping remains provisional; this frozen history-only model does not need pollution measurements for inference.
 
 ### 10.4. Governance and monitoring
 
@@ -294,7 +315,7 @@ At the hypothetical **4:1** weight, paired intervals for **model minus baseline*
 
 ### 11.2. Methodological and operational limitations
 
-**Main risks and interpretation.** (1) The 2024 H2 selection window and full-year 2025 test are different in season, prevalence, and optimization status. (2) Monthly and hospital variation is large, with severe winter/spring misses and a Valladolid concentration. (3) Grouped calendar reliance may limit robustness if demand patterns change, but it does not establish why performance shifted. (4) The official 2022–2023 P90 defines early training labels retrospectively. (5) Environmental station representativeness and publication latency are unverified, although the selected model excludes them. (6) The assumed visit-data availability at midnight may conflict with WP2's proposed 00:30 D−1 batch. (7) The outcome is high attendance, not confirmed overcrowding or a patient outcome. (8) Cost weights and alert-capacity limits are illustrative. The bootstrap omits long-range regime changes, cross-quarter episodes, model-selection uncertainty, data-quality failures, response feedback and changes in future years. Test findings must guide a **new** development cycle, not a retrospective change to the frozen decision.
+**Main risks and interpretation.** (1) The 2024 H2 selection window and full-year 2025 test are different in season, prevalence, and optimization status. (2) Monthly and hospital variation is large, with severe winter/spring misses and a Valladolid concentration. (3) Grouped calendar reliance may limit robustness if demand patterns change, but it does not establish why performance shifted. (4) The official 2022–2023 P90 defines early training labels retrospectively. (5) Environmental station representativeness and publication latency are unverified, although the selected model excludes them. (6) The assumed visit-data availability at midnight may conflict with WP2's proposed 00:30 D−1 batch. (7) The outcome is high attendance, not confirmed overcrowding or a patient outcome. (8) Cost weights and alert-capacity limits are illustrative. (9) **Environmental data latency and missing external sources (WP2 feedback).** Air-quality data can arrive up to 10 days late, while the alert targets the next day, so `no2_lag2` and `pm10_lag2` would usually be unavailable at scoring time; this is a further reason the frozen model is history-only. A future environmental model should use an air-quality **forecast** (for example, Copernicus CAMS) or the **last available value with a staleness flag**, so it always has an input. WP2 also did not propose new value-adding sources such as **weather forecasts** (AEMET OpenData: temperature, heat and cold waves), **public and school holidays**, and **influenza/respiratory surveillance** (Castilla y León sentinel network). These were not integrated in WP3 because they would require redesigning the WP2 ingestion pipeline and retraining; they are planned for the next development cycle (Section 12.2). The bootstrap omits long-range regime changes, cross-quarter episodes, model-selection uncertainty, data-quality failures, response feedback and changes in future years. Test findings must guide a **new** development cycle, not a retrospective change to the frozen decision.
 
 ## 12. Final Recommendation and Improvement Roadmap
 
@@ -322,7 +343,7 @@ At the hypothetical **4:1** weight, paired intervals for **model minus baseline*
 
 1. **Certify the timeline and labels.** Verify source delivery, t−2 visit completeness, 00:00 feature availability, hospital mapping, and alert delivery; agree what P90 attendance means operationally.
 2. **Investigate failure patterns.** Study January, April, September, and H.C.U. Valladolid with local teams, checking source quality and case context without inferring causes from aggregates.
-3. **Develop and validate new candidates.** Consider operationally available holidays, local events, staffing/capacity, outbreak signals or other approved features, and alternative temporal or hospital-specific approaches. Specify new forward validation and a fresh holdout **before** using them for model selection; do not retune on the frozen 2025 test.
+3. **Develop and validate new candidates.** Prioritise sources available before the alert time: AEMET weather forecasts, public and school holidays, influenza/respiratory surveillance, and air-quality forecasts or last-available values with a staleness flag (Section 11.2, item 9). These plausibly relate to the winter and spring misses in Section 7.4. Also consider local events, staffing/capacity, a cost-weighted loss (Section 5.1), and alternative temporal or hospital-specific approaches. Specify new forward validation and a fresh holdout **before** using them for model selection; do not retune on the frozen 2025 test.
 4. **Define the decision economics with Sacyl.** Specify alert capacity, response protocols, false-alert burden, and missed-day consequences; replace hypothetical cost ratios only after agreement and measurement.
 5. **Run prospective shadow mode.** Produce alerts without changing resources, logging timestamps, missingness, prediction drift, hospital/month recall, false alerts, calibration and human review.
 6. **Consider a supervised pilot.** Predeclare minimum overall and hospital-level recall, precision/alert burden, timeliness, service availability, override procedures, and stop conditions; keep a responsible human decision owner.
@@ -331,20 +352,20 @@ Move from **IMPROVE to DEPLOY** only when the timeline is certified and prospect
 
 ### 12.3. Requirement and evidence traceability
 
-**Eight-workstream WP3 evidence map.** A separate official eight-point requirement document was not available for verbatim mapping. The following table identifies eight substantive workstreams delivered here; the team should reconcile its wording with the official handout before submission.
+**WP3 task evidence map.** The following table maps each of the eight WP3 tasks to its CRISP-DM phase and to the sections and notebooks that answer it.
 
-**Table 11. Eight WP3 workstreams and their CRISP-DM evidence.**
+**Table 11. WP3 tasks and their CRISP-DM evidence.**
 
-| WP3 workstream | CRISP-DM phase | Evidence in this report and repository |
+| WP3 task | CRISP-DM phase | Evidence in this report and repository |
 |---|---|---|
-| 1. Business objective and success criteria | Business understanding | Section 2; WP1 notebook 04; recall and alert-burden definitions |
-| 2. Data understanding and feature preparation | Data understanding / preparation | Section 3; notebook 07; fixed configuration and missingness metadata |
-| 3. Target and leakage controls | Data preparation / modeling | Section 4; notebooks 07–08; chronological and retrospective-label audit |
-| 4. Candidate techniques and training | Modeling | Sections 5–6; six fitted pipelines and parameter search |
-| 5. Independent evaluation and WP1 comparison | Evaluation | Section 7; notebook 09; matched 2025 predictions and uncertainty |
-| 6. Explainability and trust | Evaluation | Section 8; notebook 10; permutation, SHAP and local cases |
-| 7. Business impact and decision sensitivity | Evaluation | Section 9; notebook 11; illustrative weighted costs and break-even |
-| 8. Scalability, governance and recommendation | Deployment planning | Sections 10–12; WP2 proposal, readiness and improvement roadmap |
+| 1. Features and target | Data understanding / preparation | Sections 3–4; notebook 07; feature configurations, P90 label, leakage controls |
+| 2. Technique | Modeling | Section 5.1; supervised binary classification and three model families |
+| 3. Candidate models | Modeling | Sections 5–6; notebook 08; six pipelines compared on 2024 H2 |
+| 4. Evaluation | Evaluation | Section 7; notebook 09; 2025 test versus the three WP1 baselines |
+| 5. Business translation | Evaluation | Sections 2.3, 7.2 and 9; notebook 11; FP/FN costs, weighted errors, break-even |
+| 6. Explainability | Evaluation | Section 8; notebook 10; permutation importance, SHAP and local cases |
+| 7. Scalability | Deployment planning | Section 10; WP2 architecture; training, scoring and user scaling |
+| 8. Recommendation | Deployment planning | Sections 11–12; uncertainty, limitations, **IMPROVE** and roadmap |
 
 ### 12.4. Source documents and reproducibility
 
