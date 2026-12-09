@@ -1,0 +1,7 @@
+﻿model_id,feature_configuration,algorithm_label,selection_period,pr_auc,recall_pct,precision_pct,alert_rate_pct,weighted_error_4to1,decision_threshold,within_35pct_cap
+history__random_forest,History,Random Forest,2024-07-01/2024-12-31,0.496,73.29,41.23,32.3,989,0.55,True
+history__logistic_regression,History,Logistic Regression,2024-07-01/2024-12-31,0.522,73.29,40.64,32.76,1001,0.65,True
+environmental__logistic_regression,Environmental,Logistic Regression,2024-07-01/2024-12-31,0.521,66.45,43.93,27.48,1025,0.7,True
+environmental__random_forest,Environmental,Random Forest,2024-07-01/2024-12-31,0.478,74.36,38.75,34.86,1030,0.55,True
+history__gradient_boosting,History,Gradient Boosting,2024-07-01/2024-12-31,0.454,71.79,38.84,33.58,1057,0.6,True
+environmental__gradient_boosting,Environmental,Gradient Boosting,2024-07-01/2024-12-31,0.441,71.37,37.7,34.39,1088,0.6,True

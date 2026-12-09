@@ -1,0 +1,170 @@
+{
+  "candidate_models": 6,
+  "hyperparameter_options": 12,
+  "selected_model": "history__random_forest",
+  "threshold": 0.55,
+  "test_rows": 5110,
+  "test_confusion": {
+    "TP": 493,
+    "TN": 3390,
+    "FP": 509,
+    "FN": 718
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 2025,
+    "block_days": 14,
+    "unit": "contiguous dates with all hospitals",
+    "strata": "calendar quarters",
+    "interval": "2.5th and 97.5th percentiles"
+  },
+  "pfi_sample": {
+    "seed": 43,
+    "sample_days_per_month": 6,
+    "sample_hospital_days": 1008,
+    "repeats": 8,
+    "scoring": "Average Precision (PR-AUC)",
+    "baseline_score": 0.4382523746411596,
+    "sample_dates": [
+      "2025-01-03",
+      "2025-01-13",
+      "2025-01-19",
+      "2025-01-21",
+      "2025-01-27",
+      "2025-01-30",
+      "2025-02-15",
+      "2025-02-18",
+      "2025-02-19",
+      "2025-02-20",
+      "2025-02-22",
+      "2025-02-23",
+      "2025-03-05",
+      "2025-03-13",
+      "2025-03-19",
+      "2025-03-22",
+      "2025-03-26",
+      "2025-03-31",
+      "2025-04-02",
+      "2025-04-09",
+      "2025-04-14",
+      "2025-04-24",
+      "2025-04-25",
+      "2025-04-29",
+      "2025-05-02",
+      "2025-05-13",
+      "2025-05-21",
+      "2025-05-25",
+      "2025-05-26",
+      "2025-05-27",
+      "2025-06-02",
+      "2025-06-05",
+      "2025-06-15",
+      "2025-06-20",
+      "2025-06-21",
+      "2025-06-28",
+      "2025-07-03",
+      "2025-07-06",
+      "2025-07-11",
+      "2025-07-14",
+      "2025-07-24",
+      "2025-07-30",
+      "2025-08-05",
+      "2025-08-06",
+      "2025-08-14",
+      "2025-08-16",
+      "2025-08-19",
+      "2025-08-28",
+      "2025-09-12",
+      "2025-09-20",
+      "2025-09-22",
+      "2025-09-23",
+      "2025-09-25",
+      "2025-09-30",
+      "2025-10-01",
+      "2025-10-04",
+      "2025-10-06",
+      "2025-10-23",
+      "2025-10-24",
+      "2025-10-25",
+      "2025-11-07",
+      "2025-11-13",
+      "2025-11-15",
+      "2025-11-16",
+      "2025-11-18",
+      "2025-11-21",
+      "2025-12-03",
+      "2025-12-14",
+      "2025-12-17",
+      "2025-12-18",
+      "2025-12-25",
+      "2025-12-27"
+    ],
+    "feature_groups": {
+      "hospital_identity": [
+        "hospital_01",
+        "hospital_02",
+        "hospital_03",
+        "hospital_04",
+        "hospital_05",
+        "hospital_06",
+        "hospital_07",
+        "hospital_08",
+        "hospital_09",
+        "hospital_10",
+        "hospital_11",
+        "hospital_12",
+        "hospital_13",
+        "hospital_14"
+      ],
+      "weekday_calendar": [
+        "day_of_week",
+        "is_weekend",
+        "day_of_week_sin",
+        "day_of_week_cos"
+      ],
+      "annual_calendar": [
+        "month",
+        "day_of_month",
+        "day_of_year",
+        "annual_sin",
+        "annual_cos"
+      ],
+      "visits_lag_2": [
+        "visits_lag_2",
+        "visits_lag_2_missing"
+      ],
+      "visits_lag_3": [
+        "visits_lag_3",
+        "visits_lag_3_missing"
+      ],
+      "visits_lag_7": [
+        "visits_lag_7",
+        "visits_lag_7_missing"
+      ],
+      "visits_lag_14": [
+        "visits_lag_14",
+        "visits_lag_14_missing"
+      ],
+      "visits_lag_28": [
+        "visits_lag_28",
+        "visits_lag_28_missing"
+      ],
+      "visits_rolling_7": [
+        "visits_rolling_7",
+        "visits_rolling_7_missing"
+      ],
+      "visits_rolling_28": [
+        "visits_rolling_28",
+        "visits_rolling_28_missing"
+      ]
+    }
+  },
+  "shap_case": {
+    "hospital": "H. Santiago Apóstol",
+    "date": "2025-08-25",
+    "base_probability": 0.4999999999999998,
+    "sum_contributions": 0.18247240099653314,
+    "predicted_probability": 0.6824724009965341,
+    "output": "class-1 probability contributions, verified by additivity"
+  }
+}

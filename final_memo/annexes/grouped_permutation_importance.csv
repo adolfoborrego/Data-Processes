@@ -1,0 +1,11 @@
+﻿feature_group,original_input_features,mean_ap_drop,repeat_std,repeat_min,repeat_max,repeats,display_label,sample_observations,scoring
+weekday_calendar,"day_of_week, is_weekend, day_of_week_sin, day_of_week_cos",0.120450365905762,0.0129868934631282,0.1021852917768764,0.1444241460884002,8,Day of the week,1008,Average Precision (PR-AUC)
+annual_calendar,"month, day_of_month, day_of_year, annual_sin, annual_cos",0.0774979990843869,0.0155497397373129,0.0542988469855365,0.1043846500521371,8,Seasonal patterns,1008,Average Precision (PR-AUC)
+visits_lag_14,"visits_lag_14, visits_lag_14_missing",0.0117434371283162,0.0057206327251694,0.0014684964672708,0.0192021697552526,8,Demand two weeks ago,1008,Average Precision (PR-AUC)
+visits_rolling_28,"visits_rolling_28, visits_rolling_28_missing",0.0116989793897254,0.0052542393233667,0.0042599815447637,0.020985854538963,8,Average demand over 28 days,1008,Average Precision (PR-AUC)
+visits_lag_7,"visits_lag_7, visits_lag_7_missing",0.0116220363858453,0.0047756244380436,0.0051796940788669,0.0192092562845677,8,Demand one week ago,1008,Average Precision (PR-AUC)
+visits_lag_28,"visits_lag_28, visits_lag_28_missing",0.0062403204811028,0.0054173567229389,3.034638494825437e-06,0.0180223865683368,8,Demand four weeks ago,1008,Average Precision (PR-AUC)
+hospital_identity,"hospital_01, hospital_02, hospital_03, hospital_04, hospital_05, hospital_06, hospital_07, hospital_08, hospital_09, hospital_10, hospital_11, hospital_12, hospital_13, hospital_14",0.006157747193241,0.005306986611699,-0.0025161407214354,0.011406506643151,8,Hospital characteristics,1008,Average Precision (PR-AUC)
+visits_rolling_7,"visits_rolling_7, visits_rolling_7_missing",0.0012650138334886,0.0097367976829615,-0.0144644103664519,0.0129321340164882,8,Average demand over 7 days,1008,Average Precision (PR-AUC)
+visits_lag_2,"visits_lag_2, visits_lag_2_missing",0.0005977529488584,0.0045173679675957,-0.0044444028459536,0.007698080839822,8,Demand two days ago,1008,Average Precision (PR-AUC)
+visits_lag_3,"visits_lag_3, visits_lag_3_missing",-0.0064421091299061,0.0044903784685461,-0.0118319646556129,-0.0018038953217819,8,Demand three days ago,1008,Average Precision (PR-AUC)

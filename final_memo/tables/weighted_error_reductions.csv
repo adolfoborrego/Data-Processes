@@ -1,0 +1,4 @@
+﻿baseline,model_weighted_error,baseline_weighted_error,model_minus_baseline,reduction_pct,baseline_alert_rate,meets_35pct_cap
+Always Alert,3381,3899,-518,13.285457809694794,1.0,False
+Monday Alert,3381,3847,-466,12.113335066285417,0.14246575342465753,True
+Historical Demand (Lag 2),3381,4089,-708,17.31474688187821,0.23776908023483365,True

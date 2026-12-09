@@ -1,0 +1,7 @@
+﻿partition,start,end,hospital_days,hospitals,high_demand_days,prevalence,visits,hospital_day_source,raw_source,label_source
+train,2022-01-01,2023-12-31,10220,14,1001,0.09794520547945205,2105373,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2022_2023.csv,data/processed/modeling/hospital_thresholds.csv
+tuning,2024-01-01,2024-06-30,2548,14,374,0.14678178963893249,548557,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2024_2025.csv,data/processed/modeling/hospital_thresholds.csv
+selection,2024-07-01,2024-12-31,2576,14,468,0.18167701863354038,556600,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2024_2025.csv,data/processed/modeling/hospital_thresholds.csv
+validation_full,2024-01-01,2024-12-31,5124,14,842,0.1643247462919594,1105157,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2024_2025.csv,data/processed/modeling/hospital_thresholds.csv
+test,2025-01-01,2025-12-31,5110,14,1211,0.236986301369863,1132124,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2024_2025.csv,data/processed/modeling/hospital_thresholds.csv
+all,2022-01-01,2025-12-31,20454,14,3054,0.14931064828395424,4342654,data/processed/hospital_daily_2022_2025.csv,data/raw/urgencias_2022_2023.csv; data/raw/urgencias_2024_2025.csv,data/processed/modeling/hospital_thresholds.csv

@@ -1,0 +1,5 @@
+﻿strategy,period,observations,positives,TP,FN,FP,TN,recall,precision,alert_rate,false_alarm_rate,weighted_error_4to1,prediction_source,reported_metrics_source
+history__random_forest,2025-01-01/2025-12-31,5110,1211,493,718,509,3390,0.4071015689512799,0.49201596806387227,0.19608610567514678,0.13054629392151834,3381,data/processed/modeling/evaluation/test_predictions.csv,data/processed/modeling/evaluation/baseline_comparison.csv
+Always Alert,2025-01-01/2025-12-31,5110,1211,1211,0,3899,0,1.0,0.236986301369863,1.0,1.0,3899,data/processed/baseline/test_predictions.csv,data/processed/modeling/evaluation/baseline_comparison.csv
+Monday Alert,2025-01-01/2025-12-31,5110,1211,345,866,383,3516,0.28488852188274155,0.4739010989010989,0.14246575342465753,0.09823031546550398,3847,data/processed/baseline/test_predictions.csv,data/processed/modeling/evaluation/baseline_comparison.csv
+Historical Demand (Lag 2),2025-01-01/2025-12-31,5110,1211,394,817,821,3078,0.32535094962840627,0.3242798353909465,0.23776908023483365,0.21056681200307772,4089,data/processed/baseline/test_predictions.csv,data/processed/modeling/evaluation/baseline_comparison.csv

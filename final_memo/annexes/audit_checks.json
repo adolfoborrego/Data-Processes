@@ -1,0 +1,142 @@
+{
+  "checks": {
+    "raw_records": {
+      "data/raw/urgencias_2022_2023.csv": 2105373,
+      "data/raw/urgencias_2024_2025.csv": 2237281
+    },
+    "hospital_days": 20454,
+    "hospitals": 14,
+    "daily_visits_sum": 4342654,
+    "date_range": [
+      "2022-01-01",
+      "2025-12-31"
+    ],
+    "complete_hospital_calendar": true,
+    "p90_hospitals": 14,
+    "p90_max_absolute_difference": 0.0,
+    "partitions": {
+      "train": {
+        "hospital_days": 10220,
+        "high_demand_days": 1001
+      },
+      "tuning": {
+        "hospital_days": 2548,
+        "high_demand_days": 374
+      },
+      "selection": {
+        "hospital_days": 2576,
+        "high_demand_days": 468
+      },
+      "validation_full": {
+        "hospital_days": 5124,
+        "high_demand_days": 842
+      },
+      "test": {
+        "hospital_days": 5110,
+        "high_demand_days": 1211
+      },
+      "all": {
+        "hospital_days": 20454,
+        "high_demand_days": 3054
+      }
+    },
+    "feature_counts": {
+      "history": {
+        "raw": 30,
+        "exported": 37,
+        "transformed": 54
+      },
+      "environmental": {
+        "raw": 32,
+        "exported": 41,
+        "transformed": 58
+      }
+    },
+    "environmental_missing": {
+      "no2_lag2": 1725,
+      "pm10_lag2": 2008
+    },
+    "historical_feature_recalculation": {
+      "visits_lag_2": {
+        "latest_day": "t-2",
+        "initial_missing_rows": 28
+      },
+      "visits_lag_3": {
+        "latest_day": "t-3",
+        "initial_missing_rows": 42
+      },
+      "visits_lag_7": {
+        "latest_day": "t-7",
+        "initial_missing_rows": 98
+      },
+      "visits_lag_14": {
+        "latest_day": "t-14",
+        "initial_missing_rows": 196
+      },
+      "visits_lag_28": {
+        "latest_day": "t-28",
+        "initial_missing_rows": 392
+      },
+      "visits_rolling_7": {
+        "latest_day": "t-2",
+        "initial_missing_rows": 112
+      },
+      "visits_rolling_28": {
+        "latest_day": "t-2",
+        "initial_missing_rows": 406
+      }
+    },
+    "test_confusion": {
+      "history__random_forest": {
+        "TP": 493,
+        "FN": 718,
+        "FP": 509,
+        "TN": 3390
+      },
+      "Always Alert": {
+        "TP": 1211,
+        "FN": 0,
+        "FP": 3899,
+        "TN": 0
+      },
+      "Monday Alert": {
+        "TP": 345,
+        "FN": 866,
+        "FP": 383,
+        "TN": 3516
+      },
+      "Historical Demand (Lag 2)": {
+        "TP": 394,
+        "FN": 817,
+        "FP": 821,
+        "TN": 3078
+      }
+    },
+    "test_roc_auc": 0.7236080139966863,
+    "test_pr_auc": 0.4739926461371891,
+    "recall_ci_95": [
+      0.3277069703053387,
+      0.5311762518540615
+    ],
+    "weighted_error_reduction_lag2_pct": 17.31474688187821,
+    "threshold_equal_probability_count": 0,
+    "candidate_options": 12,
+    "candidate_models": 6,
+    "selection": {
+      "model_id": "history__random_forest",
+      "threshold": 0.55,
+      "observations": 2576,
+      "recall": 0.7329059829059829,
+      "pr_auc": 0.4956606479356296,
+      "alert_rate": 0.3229813664596273
+    },
+    "threshold_search": {
+      "tested_rows": 102,
+      "eligible_rows_at_35pct": 42,
+      "winner_cost": 989
+    },
+    "saved_model_max_score_difference": 4.440892098500626e-16,
+    "hash_mismatches_checked_paths": []
+  },
+  "notes": []
+}

@@ -1,0 +1,5 @@
+﻿strategy,recall_pct,precision_pct,alert_rate_pct,weighted_error_4to1
+Random Forest,40.71,49.2,19.61,3381
+Always Alert,100.0,23.7,100.0,3899
+Monday Alert,28.49,47.39,14.25,3847
+Historical Demand (Lag-2),32.54,32.43,23.78,4089

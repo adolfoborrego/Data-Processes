@@ -1,0 +1,16 @@
+﻿original_source,annex_copy,description
+figures/01_data_understanding_preparation/triage_distribution.png,final_memo/annexes/eda_original/triage_distribution.png,Triage distribution
+figures/01_data_understanding_preparation/monthly_demand_heatmap.png,final_memo/annexes/eda_original/monthly_demand_heatmap.png,Seasonality: mean visits
+figures/01_data_understanding_preparation/weekly_demand_pattern.png,final_memo/annexes/eda_original/weekly_demand_pattern.png,Weekday demand volume
+figures/01_data_understanding_preparation/high_demand_weekday.png,final_memo/annexes/eda_original/high_demand_weekday.png,DESCRIPTIVE full-period P90; not the frozen target
+figures/01_data_understanding_preparation/air_quality_temporal_patterns.png,final_memo/annexes/eda_original/air_quality_temporal_patterns.png,Air-quality seasonality
+figures/01_data_understanding_preparation/environmental_high_demand_comparison.png,final_memo/annexes/eda_original/environmental_high_demand_comparison.png,"Environmental association, retrospective"
+figures/01_data_understanding_preparation/environmental_hospital_correlations.png,final_memo/annexes/eda_original/environmental_hospital_correlations.png,Hospital-level environmental association
+data/processed/eda/triage_distribution.csv,final_memo/annexes/eda_original/triage_distribution.csv,Triage counts
+data/processed/eda/monthly_demand.csv,final_memo/annexes/eda_original/monthly_demand.csv,Monthly mean demand
+data/processed/eda/weekly_demand.csv,final_memo/annexes/eda_original/weekly_demand.csv,Weekday demand volume
+data/processed/eda/high_demand_weekday.csv,final_memo/annexes/eda_original/high_demand_weekday.csv,DESCRIPTIVE full-period P90; not the frozen target
+data/processed/environmental_analysis/environmental_coverage.csv,final_memo/annexes/eda_original/environmental_coverage.csv,Environmental coverage
+data/processed/environmental_analysis/adjusted_associations.csv,final_memo/annexes/eda_original/adjusted_associations.csv,Training-era adjusted associations
+data/processed/environmental_analysis/hospital_correlations.csv,final_memo/annexes/eda_original/hospital_correlations.csv,Hospital correlations
+data/processed/environmental_analysis/high_demand_pollution_comparison.csv,final_memo/annexes/eda_original/high_demand_pollution_comparison.csv,Pollution and high demand

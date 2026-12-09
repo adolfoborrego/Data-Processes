@@ -1,0 +1,17 @@
+﻿fn_to_fp_ratio,strategy,FN,FP,weighted_error_units,alert_rate,meets_hypothetical_35pct_cap,source
+1,history__random_forest,718,509,1227,0.19608610567514678,True,data/processed/modeling/business/cost_sensitivity.csv
+1,Always Alert,0,3899,3899,1.0,False,data/processed/modeling/business/cost_sensitivity.csv
+1,Monday Alert,866,383,1249,0.14246575342465753,True,data/processed/modeling/business/cost_sensitivity.csv
+1,Historical Demand (Lag 2),817,821,1638,0.23776908023483365,True,data/processed/modeling/business/cost_sensitivity.csv
+2,history__random_forest,718,509,1945,0.19608610567514678,True,data/processed/modeling/business/cost_sensitivity.csv
+2,Always Alert,0,3899,3899,1.0,False,data/processed/modeling/business/cost_sensitivity.csv
+2,Monday Alert,866,383,2115,0.14246575342465753,True,data/processed/modeling/business/cost_sensitivity.csv
+2,Historical Demand (Lag 2),817,821,2455,0.23776908023483365,True,data/processed/modeling/business/cost_sensitivity.csv
+4,history__random_forest,718,509,3381,0.19608610567514678,True,data/processed/modeling/business/cost_sensitivity.csv
+4,Always Alert,0,3899,3899,1.0,False,data/processed/modeling/business/cost_sensitivity.csv
+4,Monday Alert,866,383,3847,0.14246575342465753,True,data/processed/modeling/business/cost_sensitivity.csv
+4,Historical Demand (Lag 2),817,821,4089,0.23776908023483365,True,data/processed/modeling/business/cost_sensitivity.csv
+8,history__random_forest,718,509,6253,0.19608610567514678,True,data/processed/modeling/business/cost_sensitivity.csv
+8,Always Alert,0,3899,3899,1.0,False,data/processed/modeling/business/cost_sensitivity.csv
+8,Monday Alert,866,383,7311,0.14246575342465753,True,data/processed/modeling/business/cost_sensitivity.csv
+8,Historical Demand (Lag 2),817,821,7357,0.23776908023483365,True,data/processed/modeling/business/cost_sensitivity.csv

@@ -1,0 +1,8 @@
+﻿dataset,path,owner_as_documented_in_WP2,grain,records,file_size_bytes,state,note
+ED attendance 2022-2023,data/raw/urgencias_2022_2023.csv,Sacyl (WP2 p.2; production access assumed),one attendance,2105373,199853690,provided historical CSV,No stable event ID in CSV
+ED attendance 2024-2025,data/raw/urgencias_2024_2025.csv,Sacyl (WP2 p.2; production access assumed),one attendance,2237281,211421076,provided historical CSV,No stable event ID in CSV
+Air-quality archive 1997-2025,data/raw/calidad_aire_1997_2025.csv,Junta de CyL environmental authority; other station operators (WP2 p.2),station-day,515227,62132304,provided historical CSV,Publication timestamps unavailable
+Air quality 2022-2025 subset,data/processed/calidad_aire_2022_2025.csv,same as air-quality archive,station-day,54535,6616960,processed CSV,Notebook 00 date subset
+Healthcare facilities registry,data/raw/registro_centros_sanitarios.csv,Junta de CyL healthcare registry; precise unit unconfirmed (WP2 p.2),facility,10467,2948554,provided historical CSV,No common hospital key with ED data
+Aggregated hospital demand,data/processed/hospital_daily_2022_2025.csv,derived from ED attendance,hospital-day,20454,1561112,implemented CSV,Notebook 02 aggregation
+Integrated hospital-environment,data/processed/integration/hospital_environmental_daily_2022_2025.csv,"derived from ED, air quality and registry",hospital-day,20454,3964938,implemented CSV,Notebook 05; provisional station mapping

@@ -1,0 +1,7 @@
+﻿metric,model_value,historical_demand_value,absolute_difference_model_minus_baseline,relative_difference_pct,unit,period,source
+recall,0.4071015689512799,0.32535094962840627,0.08175061932287364,25.126903553299485,fraction,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv
+TP,493.0,394.0,99.0,25.126903553299492,hospital-days,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv
+FN,718.0,817.0,-99.0,-12.11750305997552,hospital-days,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv
+FP,509.0,821.0,-312.0,-38.00243605359318,hospital-days,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv
+alert_rate,0.19608610567514678,0.23776908023483365,-0.041682974559686864,-17.530864197530857,fraction,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv
+weighted_error_4to1,3381.0,4089.0,-708.0,-17.31474688187821,hypothetical units,2025-01-01/2025-12-31,data/processed/modeling/evaluation/test_predictions.csv; data/processed/baseline/test_predictions.csv

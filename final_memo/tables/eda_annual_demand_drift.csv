@@ -1,0 +1,5 @@
+﻿year,high_demand_days,hospital_days,attendance_records,prevalence_pct,target_definition,source
+2022,496,5110,1042110,9.706457925636007,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+2023,505,5110,1063263,9.882583170254403,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+2024,842,5124,1105157,16.43247462919594,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+2025,1211,5110,1132124,23.698630136986303,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv

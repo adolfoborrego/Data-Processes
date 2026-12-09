@@ -1,0 +1,79 @@
+﻿configuration,feature,stage,family,latest_source_date,availability_caveat,missing_source_rows,source
+history,hospital_01,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_02,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_03,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_04,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_05,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_06,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_07,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_08,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_09,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_10,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_11,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_12,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_13,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,hospital_14,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+history,day_of_week,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,month,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,day_of_month,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,day_of_year,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,is_weekend,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,day_of_week_sin,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,day_of_week_cos,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,annual_sin,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,annual_cos,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+history,visits_lag_2,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,28,data/processed/modeling/feature_metadata.json
+history,visits_lag_3,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,42,data/processed/modeling/feature_metadata.json
+history,visits_lag_7,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,98,data/processed/modeling/feature_metadata.json
+history,visits_lag_14,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,196,data/processed/modeling/feature_metadata.json
+history,visits_lag_28,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,392,data/processed/modeling/feature_metadata.json
+history,visits_rolling_7,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,112,data/processed/modeling/feature_metadata.json
+history,visits_rolling_28,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,406,data/processed/modeling/feature_metadata.json
+history,visits_lag_2_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,28,data/processed/modeling/feature_metadata.json
+history,visits_lag_3_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,42,data/processed/modeling/feature_metadata.json
+history,visits_lag_7_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,98,data/processed/modeling/feature_metadata.json
+history,visits_lag_14_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,196,data/processed/modeling/feature_metadata.json
+history,visits_lag_28_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,392,data/processed/modeling/feature_metadata.json
+history,visits_rolling_7_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,112,data/processed/modeling/feature_metadata.json
+history,visits_rolling_28_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,406,data/processed/modeling/feature_metadata.json
+environmental,hospital_01,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_02,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_03,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_04,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_05,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_06,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_07,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_08,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_09,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_10,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_11,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_12,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_13,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,hospital_14,raw,hospital_identity,known_before_t-1,Hospital mapping must remain stable,0,data/processed/modeling/feature_metadata.json
+environmental,day_of_week,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,month,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,day_of_month,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,day_of_year,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,is_weekend,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,day_of_week_sin,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,day_of_week_cos,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,annual_sin,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,annual_cos,raw,calendar,known_before_t-1,,0,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_2,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,28,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_3,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,42,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_7,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,98,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_14,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,196,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_28,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,392,data/processed/modeling/feature_metadata.json
+environmental,visits_rolling_7,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,112,data/processed/modeling/feature_metadata.json
+environmental,visits_rolling_28,raw,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,406,data/processed/modeling/feature_metadata.json
+environmental,no2_lag2,raw,environmental,measurement_t-2,Publication latency and station choice unverified,1725,data/processed/modeling/feature_metadata.json
+environmental,pm10_lag2,raw,environmental,measurement_t-2,Publication latency and station choice unverified,2008,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_2_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,28,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_3_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,42,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_7_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,98,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_14_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,196,data/processed/modeling/feature_metadata.json
+environmental,visits_lag_28_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,392,data/processed/modeling/feature_metadata.json
+environmental,visits_rolling_7_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,112,data/processed/modeling/feature_metadata.json
+environmental,visits_rolling_28_missing,missing_indicator,historical_demand,t-2_or_earlier,Availability at 00:00 t-1 unverified,406,data/processed/modeling/feature_metadata.json
+environmental,no2_lag2_missing,missing_indicator,environmental,measurement_t-2,Publication latency and station choice unverified,1725,data/processed/modeling/feature_metadata.json
+environmental,pm10_lag2_missing,missing_indicator,environmental,measurement_t-2,Publication latency and station choice unverified,2008,data/processed/modeling/feature_metadata.json

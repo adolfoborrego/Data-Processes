@@ -1,0 +1,8 @@
+﻿weekday_index,high_demand_days,hospital_days,weekday,prevalence_pct,period,target_definition,source
+0,943,2926,Monday,32.2282980177717,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+1,649,2926,Tuesday,22.18045112781955,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+2,408,2926,Wednesday,13.94395078605605,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+3,340,2912,Thursday,11.675824175824175,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+4,412,2912,Friday,14.148351648351648,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+5,129,2926,Saturday,4.40874914559125,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
+6,173,2926,Sunday,5.912508544087491,2022-01-01/2025-12-31,daily_visits > hospital-specific P90 fitted on 2022-2023,data/processed/hospital_daily_2022_2025.csv; data/processed/modeling/hospital_thresholds.csv
